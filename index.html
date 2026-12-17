@@ -541,6 +541,7 @@ footer{padding-block:48px 56px;border-top:1px solid var(--line);color:var(--mute
       <p class="kicker" style="margin-bottom:10px">Testes gratuitos · 3 a 5 minutos cada</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px">
         <a href="maturidade.html?utm_source=bio&utm_medium=testes" style="display:block;background:#fff;border:1px solid #E6E8EB;border-radius:14px;padding:16px;text-decoration:none;color:#2B2F36"><b style="font-family:Poppins,sans-serif;color:#0D2340;display:block">Teste do Timão</b><span style="font-size:14px">Quem está no comando de cada área da empresa: você ou o improviso?</span></a>
+        <a href="caixa.html?utm_source=bio&utm_medium=testes" style="display:block;background:#fff;border:1px solid #E6E8EB;border-radius:14px;padding:16px;text-decoration:none;color:#2B2F36"><b style="font-family:Poppins,sans-serif;color:#0D2340;display:block">Raio-X do Caixa</b><span style="font-size:14px">Veja o caixa dos próximos 12 meses e receba o relatório em PDF.</span></a>
         <a href="folego.html?utm_source=bio&utm_medium=testes" style="display:block;background:#fff;border:1px solid #E6E8EB;border-radius:14px;padding:16px;text-decoration:none;color:#2B2F36"><b style="font-family:Poppins,sans-serif;color:#0D2340;display:block">Teste do Fôlego</b><span style="font-size:14px">Se as vendas parassem amanhã, quantos dias o caixa aguenta?</span></a>
         <a href="diagnostico.html?utm_source=bio&utm_medium=testes" style="display:block;background:#fff;border:1px solid #E6E8EB;border-radius:14px;padding:16px;text-decoration:none;color:#2B2F36"><b style="font-family:Poppins,sans-serif;color:#0D2340;display:block">Teste da Meta</b><span style="font-size:14px">Sua meta de vendas cabe no time que você tem hoje?</span></a>
         <a href="promocao.html?utm_source=bio&utm_medium=testes" style="display:block;background:#fff;border:1px solid #E6E8EB;border-radius:14px;padding:16px;text-decoration:none;color:#2B2F36"><b style="font-family:Poppins,sans-serif;color:#0D2340;display:block">Teste do Desconto</b><span style="font-size:14px">Sua promoção dá lucro ou só faturamento?</span></a>
@@ -1238,6 +1239,9 @@ function trackAula50(){if(!aulaTracked){aulaTracked=true;track('ViewContent',{co
     render();
     /* diagnósticos (diagnostico.html e maturidade.html): chega pronto e vira a primeira mensagem */
     try{const diag=sessionStorage.getItem('rcon_diag');
+      /* Raio-X do Caixa (caixa.html): a conversa já começou lá; um clique em produto vira a próxima mensagem */
+      const rx=sessionStorage.getItem('rcon_rx_msg');if(rx&&URL_AGENTE){sessionStorage.removeItem('rcon_rx_msg');setTimeout(()=>{const s=document.getElementById('conversa');if(s)s.scrollIntoView({block:'start'});enviar(rx.slice(0,1500))},400)}
+      else if(st.msgs.length&&location.hash==='#conversa'){setTimeout(()=>{const s=document.getElementById('conversa');if(s)s.scrollIntoView({block:'start'})},300)}
       if(diag&&URL_AGENTE){const di=sessionStorage.getItem('rcon_diag_int');sessionStorage.removeItem('rcon_diag');sessionStorage.removeItem('rcon_diag_int');st.interesse=di||'Motor Comercial';save();
         setTimeout(()=>{const s=document.getElementById('conversa');if(s)s.scrollIntoView({block:'start'});enviar(diag.slice(0,1500))},400)}}catch(e){}
     if(!URL_AGENTE){
